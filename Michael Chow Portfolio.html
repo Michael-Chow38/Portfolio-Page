@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Michael Chow — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:     #0a0a0b;
+      --bg2:    #0f0f11;
+      --bg3:    #161618;
+      --bg4:    #1c1c1f;
+      --cyan:   #00d4e8;
+      --purple: #a855f7;
+      --lime:   #a3e635;
+      --text:   #f0f0f2;
+      --sub:    #9090a0;
+      --dim:    #50505e;
+      --line:   rgba(255,255,255,.08);
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-mono:    'Space Mono', monospace;
+      --font-body:    'DM Sans', sans-serif;
+      --nav-h: 60px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body  { background: var(--bg); color: var(--text); font-family: var(--font-body); overflow-x: hidden; font-size: 16px; }
+
+    ::selection { background: var(--cyan); color: #000; }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--dim); }
+
+    /* ── NAV ──────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: var(--nav-h);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      letter-spacing: .12em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--cyan); }
+
+    .nav-links { display: flex; gap: 40px; list-style: none; }
+
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: .68rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--dim);
+      text-decoration: none;
+      transition: color .18s;
+    }
+
+    .nav-links a:hover, .nav-links a.active { color: var(--cyan); }
+
+    /* ── BG CANVAS ────────────────────────────────────── */
+    #bg-canvas {
+      position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none; z-index: 0;
+      opacity: .3;
+    }
+
+    section { position: relative; z-index: 1; }
+
+    /* ── HERO ─────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: var(--nav-h);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 80px 60px 80px 80px;
+      border-right: 1px solid var(--line);
+    }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--font-mono);
+      font-size: .66rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp .5s .1s forwards;
+    }
+
+    .hero-tag::before {
+      content: '';
+      display: block;
+      width: 32px; height: 1px;
+      background: var(--cyan);
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 7vw, 7.5rem);
+      line-height: .95;
+      letter-spacing: .02em;
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp .5s .25s forwards;
+    }
+
+    .hero-name .line2 { color: var(--cyan); }
+
+    .hero-tagline {
+      font-size: 1rem;
+      color: var(--sub);
+      line-height: 1.75;
+      max-width: 420px;
+      margin-bottom: 48px;
+      font-weight: 300;
+      opacity: 0;
+      animation: fadeUp .5s .4s forwards;
+    }
+
+    .hero-cta {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp .5s .55s forwards;
+    }
+
+    .hero-right {
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Large decorative name watermark */
+    .hero-watermark {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-display);
+      font-size: clamp(5rem, 10vw, 11rem);
+      letter-spacing: .05em;
+      color: rgba(255,255,255,.025);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      line-height: 1;
+      text-align: center;
+    }
+
+    .hero-stats {
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .hero-stat {
+      padding: 32px 36px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-stat:nth-child(2) { border-right: none; }
+    .hero-stat:nth-child(3) { border-bottom: none; }
+    .hero-stat:nth-child(4) { border-right: none; border-bottom: none; }
+
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      color: var(--text);
+      line-height: 1;
+      letter-spacing: .04em;
+    }
+
+    .hero-stat-num span { color: var(--cyan); font-size: 1.8rem; }
+
+    .hero-stat-label {
+      font-family: var(--font-mono);
+      font-size: .62rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-top: 6px;
+    }
+
+    .hero-roles {
+      padding: 36px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+
+    .role-item {
+      display: flex; align-items: center; gap: 16px;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      background: var(--bg3);
+    }
+
+    .role-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .role-dot.c { background: var(--cyan); }
+    .role-dot.p { background: var(--purple); }
+
+    .role-text {
+      font-family: var(--font-mono);
+      font-size: .72rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    /* ── BUTTONS ──────────────────────────────────────── */
+    .btn {
+      display: inline-block;
+      padding: 13px 28px;
+      font-family: var(--font-mono);
+      font-size: .7rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .15s, color .15s, border-color .15s;
+      border: 1px solid transparent;
+    }
+
+    .btn-solid {
+      background: var(--cyan);
+      color: #000;
+      border-color: var(--cyan);
+    }
+
+    .btn-solid:hover { background: transparent; color: var(--cyan); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--line);
+    }
+
+    .btn-outline:hover { border-color: var(--sub); color: var(--text); }
+
+    /* ── SECTION COMMON ───────────────────────────────── */
+    .sec-head {
+      display: flex; align-items: flex-start; gap: 24px;
+      margin-bottom: 64px;
+    }
+
+    .sec-num {
+      font-family: var(--font-display);
+      font-size: 5rem;
+      line-height: 1;
+      color: var(--bg4);
+      user-select: none;
+      flex-shrink: 0;
+      margin-top: -8px;
+    }
+
+    .sec-meta { flex: 1; }
+
+    .sec-label {
+      font-family: var(--font-mono);
+      font-size: .66rem;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4vw, 4rem);
+      letter-spacing: .04em;
+      line-height: 1;
+    }
+
+    /* ── ABOUT ────────────────────────────────────────── */
+    #about {
+      padding: 120px 80px;
+      max-width: 1400px;
+      margin: 0 auto;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 64px;
+    }
+
+    .about-left { display: flex; flex-direction: column; gap: 32px; }
+
+    .card {
+      background: var(--bg3);
+      border: 1px solid var(--line);
+    }
+
+    .card-head {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; gap: 12px;
+    }
+
+    .card-head-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+    }
+
+    .card-title {
+      font-family: var(--font-mono);
+      font-size: .66rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--sub);
+    }
+
+    .card-body { padding: 24px; }
+
+    /* Stat grid */
+    .stat-4 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .s4-item {
+      padding: 24px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .s4-item:nth-child(2) { border-right: none; }
+    .s4-item:nth-child(3) { border-right: none; border-bottom: none; }
+    .s4-item:nth-child(4) { border-right: none; border-bottom: none; }
+    .s4-item:nth-child(3) { border-right: 1px solid var(--line); }
+
+    .s4-num {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      letter-spacing: .04em;
+      line-height: 1;
+      color: var(--cyan);
+    }
+
+    .s4-label {
+      font-family: var(--font-mono);
+      font-size: .6rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-top: 4px;
+    }
+
+    /* Skill bars */
+    .skill-list { display: flex; flex-direction: column; gap: 18px; padding: 24px; }
+
+    .skill-row { display: flex; flex-direction: column; gap: 8px; }
+
+    .skill-meta {
+      display: flex; justify-content: space-between;
+      align-items: center;
+    }
+
+    .skill-name {
+      font-family: var(--font-mono);
+      font-size: .68rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .skill-pct {
+      font-family: var(--font-mono);
+      font-size: .65rem;
+      color: var(--cyan);
+    }
+
+    .skill-track {
+      height: 2px;
+      background: var(--bg4);
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      background: var(--cyan);
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform 1.1s cubic-bezier(.16,1,.3,1);
+    }
+
+    .skill-fill.p { background: var(--purple); }
+
+    /* Tag cloud */
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; padding: 20px 24px; }
+
+    .t-tag {
+      font-family: var(--font-mono);
+      font-size: .62rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border: 1px solid var(--line);
+      color: var(--sub);
+      transition: border-color .15s, color .15s;
+    }
+
+    .t-tag:hover { border-color: var(--cyan); color: var(--cyan); }
+    .t-tag.hi    { border-color: rgba(0,212,232,.35); color: var(--cyan); }
+    .t-tag.pi    { border-color: rgba(168,85,247,.35); color: var(--purple); }
+
+    /* Timeline */
+    .timeline { padding: 0 24px 24px; }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tl-item:last-child { border-bottom: none; }
+
+    .tl-yr {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      letter-spacing: .06em;
+      color: var(--dim);
+      padding-top: 2px;
+    }
+
+    .tl-yr.hi { color: var(--cyan); }
+
+    .tl-t {
+      font-family: var(--font-mono);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .tl-d {
+      font-size: .85rem;
+      color: var(--sub);
+      line-height: 1.55;
+      font-weight: 300;
+    }
+
+    /* ── RESUME ───────────────────────────────────────── */
+    #resume {
+      background: var(--bg2);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .resume-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 120px 80px;
+    }
+
+    .resume-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--line);
+    }
+
+    .r-card {
+      border-right: 1px solid var(--line);
+    }
+
+    .r-card:last-child { border-right: none; }
+
+    .r-card-head {
+      padding: 24px 32px;
+      border-bottom: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    .r-card-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      letter-spacing: .1em;
+    }
+
+    .r-badge {
+      font-family: var(--font-mono);
+      font-size: .6rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border: 1px solid;
+    }
+
+    .r-badge.c { border-color: rgba(0,212,232,.4); color: var(--cyan); }
+    .r-badge.p { border-color: rgba(168,85,247,.4); color: var(--purple); }
+
+    .r-preview-wrap {
+      padding: 28px;
+      background: var(--bg3);
+      border-bottom: 1px solid var(--line);
+      display: flex; justify-content: center;
+    }
+
+    .mock-resume {
+      width: 100%; max-width: 340px;
+      background: #f9f9fc;
+      padding: 22px;
+      color: #111;
+      font-size: 6px;
+      line-height: 1.6;
+      overflow: hidden;
+    }
+
+    .mr-accent { height: 4px; margin-bottom: 14px; }
+    .mr-accent.c { background: var(--cyan); }
+    .mr-accent.p { background: var(--purple); }
+
+    .mr-name  { font-size: 12px; font-weight: 800; color: #000; letter-spacing: .04em; margin-bottom: 2px; font-family: 'Bebas Neue', sans-serif; }
+    .mr-sub   { font-size: 6.5px; color: #555; margin-bottom: 8px; font-family: monospace; }
+    .mr-hr    { height: 1px; background: #e0e0e0; margin: 8px 0; }
+    .mr-hd    { font-size: 6.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: #222; margin-bottom: 4px; margin-top: 8px; }
+    .mr-line  { height: 4px; background: #e0e0e0; border-radius: 1px; margin-bottom: 2px; }
+    .mr-line.s { width: 55%; }
+    .mr-line.m { width: 78%; }
+    .mr-line.f { width: 100%; }
+    .mr-hi-c  { background: #c8f5fa; }
+    .mr-hi-p  { background: #e8d5ff; }
+
+    .r-actions {
+      padding: 20px 28px;
+      display: flex; gap: 10px;
+    }
+
+    /* ── PROJECTS ─────────────────────────────────────── */
+    #projects {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 120px 80px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .proj-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--line);
+    }
+
+    .proj-card {
+      border-right: 1px solid var(--line);
+      cursor: pointer;
+      transition: background .15s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .proj-card:last-child { border-right: none; }
+    .proj-card:hover { background: var(--bg3); }
+
+    .proj-canvas-wrap {
+      width: 100%;
+      aspect-ratio: 16/9;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .proj-canvas-wrap canvas { width: 100%; height: 100%; display: block; }
+
+    .proj-hover-label {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,.55);
+      opacity: 0;
+      transition: opacity .18s;
+    }
+
+    .proj-card:hover .proj-hover-label { opacity: 1; }
+
+    .phl-inner {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-mono);
+      font-size: .72rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+      padding: 10px 20px;
+    }
+
+    .proj-body { padding: 28px 32px; }
+
+    .proj-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+
+    .p-tag {
+      font-family: var(--font-mono);
+      font-size: .58rem;
+      letter-spacing: .1em;
+      padding: 3px 9px;
+      text-transform: uppercase;
+      border: 1px solid;
+    }
+
+    .p-tag.c { border-color: rgba(0,212,232,.3); color: var(--cyan); }
+    .p-tag.p { border-color: rgba(168,85,247,.3); color: var(--purple); }
+    .p-tag.l { border-color: rgba(163,230,53,.3); color: var(--lime); }
+
+    .proj-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      letter-spacing: .06em;
+      margin-bottom: 10px;
+    }
+
+    .proj-desc {
+      font-size: .88rem;
+      color: var(--sub);
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    .proj-arrow {
+      position: absolute; bottom: 28px; right: 28px;
+      font-family: var(--font-mono);
+      font-size: .7rem;
+      letter-spacing: .12em;
+      color: var(--dim);
+      transition: color .15s;
+    }
+
+    .proj-card:hover .proj-arrow { color: var(--cyan); }
+
+    /* ── MODAL ────────────────────────────────────────── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: var(--bg);
+      display: none;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.open { display: block; }
+
+    .modal-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 48px 100px;
+    }
+
+    .modal-top-bar {
+      height: var(--nav-h);
+      display: flex; align-items: center;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 60px;
+    }
+
+    .modal-back {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--font-mono);
+      font-size: .68rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--sub);
+      background: none; border: none;
+      cursor: pointer;
+      transition: color .15s;
+    }
+
+    .modal-back:hover { color: var(--cyan); }
+
+    .modal-canvas-wrap {
+      width: 100%;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      margin-bottom: 48px;
+    }
+
+    .modal-canvas-wrap canvas { width: 100%; height: 320px; display: block; }
+
+    .modal-kicker {
+      font-family: var(--font-mono);
+      font-size: .66rem;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 12px;
+    }
+
+    .modal-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      letter-spacing: .04em;
+      line-height: 1;
+      margin-bottom: 28px;
+    }
+
+    .modal-tags {
+      display: flex; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 60px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .modal-sections { display: flex; flex-direction: column; gap: 0; }
+
+    .m-sec {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 48px;
+      padding: 48px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .m-sec:last-child { border-bottom: none; }
+
+    .m-sec-left {}
+
+    .m-sec-num {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      line-height: 1;
+      color: var(--bg4);
+    }
+
+    .m-sec-label {
+      font-family: var(--font-mono);
+      font-size: .62rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-top: 4px;
+    }
+
+    .m-sec-right {}
+
+    .m-sec-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      letter-spacing: .08em;
+      margin-bottom: 16px;
+    }
+
+    .m-sec-body {
+      font-size: .92rem;
+      color: var(--sub);
+      line-height: 1.85;
+      font-weight: 300;
+    }
+
+    .skill-chips {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-top: 20px;
+    }
+
+    .chip {
+      font-family: var(--font-mono);
+      font-size: .62rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border: 1px solid var(--line);
+      color: var(--sub);
+    }
+
+    .chip.c { border-color: rgba(0,212,232,.3); color: var(--cyan); }
+    .chip.p { border-color: rgba(168,85,247,.3); color: var(--purple); }
+
+    .sub-img-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 12px; margin-top: 20px;
+    }
+
+    .sub-img-grid div {
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .sub-img-grid canvas { width: 100%; height: 150px; display: block; }
+
+    .m-links {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    /* ── CONTACT ──────────────────────────────────────── */
+    #contact {
+      background: var(--bg2);
+    }
+
+    .contact-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 120px 80px;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+    }
+
+    .contact-left {}
+
+    .contact-intro {
+      font-size: 1rem;
+      color: var(--sub);
+      line-height: 1.8;
+      font-weight: 300;
+      margin-bottom: 40px;
+    }
+
+    .contact-links { display: flex; flex-direction: column; gap: 2px; }
+
+    .cl-item {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      color: var(--text);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: .75rem;
+      letter-spacing: .1em;
+      transition: border-color .15s, background .15s;
+      margin-bottom: 2px;
+    }
+
+    .cl-item:hover { border-color: var(--sub); background: var(--bg3); }
+
+    .cl-left { display: flex; align-items: center; gap: 14px; }
+
+    .cl-icon {
+      width: 32px; height: 32px;
+      border: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cl-arrow { color: var(--dim); font-size: .8rem; transition: color .15s; }
+    .cl-item:hover .cl-arrow { color: var(--cyan); }
+
+    /* Form */
+    .contact-form { display: flex; flex-direction: column; gap: 20px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .f-field { display: flex; flex-direction: column; gap: 8px; }
+
+    .f-label {
+      font-family: var(--font-mono);
+      font-size: .62rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    .f-field input,
+    .f-field textarea {
+      background: var(--bg3);
+      border: 1px solid var(--line);
+      padding: 13px 16px;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: .9rem;
+      font-weight: 300;
+      outline: none;
+      transition: border-color .15s;
+      resize: none;
+    }
+
+    .f-field input:focus,
+    .f-field textarea:focus { border-color: var(--sub); }
+
+    .form-submit { display: flex; justify-content: flex-end; }
+
+    /* ── FOOTER ───────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      position: relative; z-index: 1;
+    }
+
+    .foot-cell {
+      padding: 28px 40px;
+      border-right: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: .62rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--dim);
+      display: flex; align-items: center;
+    }
+
+    .foot-cell:last-child { border-right: none; justify-content: flex-end; }
+    .foot-cell:nth-child(2) { justify-content: center; color: var(--cyan); }
+
+    /* ── SCROLL REVEAL ────────────────────────────────── */
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity .65s, transform .65s;
+    }
+
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── SCROLL HINT ──────────────────────────────────── */
+    .scroll-hint {
+      position: absolute; bottom: 32px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: .6rem;
+      letter-spacing: .22em; color: var(--dim);
+      animation: floatY 2s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatY {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(-7px); }
+    }
+
+    /* ── RESPONSIVE ───────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-links { gap: 24px; }
+      #hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 60px 32px; border-right: none; border-bottom: 1px solid var(--line); }
+      .hero-right { min-height: 320px; }
+      .hero-watermark { font-size: 4rem; }
+      #about { padding: 80px 32px; }
+      .about-layout { grid-template-columns: 1fr; gap: 32px; }
+      #resume .resume-inner { padding: 80px 32px; }
+      .resume-grid { grid-template-columns: 1fr; }
+      .r-card { border-right: none; border-bottom: 1px solid var(--line); }
+      #projects { padding: 80px 32px; }
+      .proj-grid { grid-template-columns: 1fr; }
+      .proj-card { border-right: none; border-bottom: 1px solid var(--line); }
+      .contact-inner { padding: 80px 32px; }
+      .contact-layout { grid-template-columns: 1fr; gap: 48px; }
+      .m-sec { grid-template-columns: 1fr; gap: 16px; }
+      .modal-inner { padding: 24px 24px 80px; }
+      .form-row { grid-template-columns: 1fr; }
+      .sub-img-grid { grid-template-columns: 1fr; }
+      footer { grid-template-columns: 1fr; }
+      .foot-cell { border-right: none; border-bottom: 1px solid var(--line); }
+      .foot-cell:last-child { justify-content: flex-start; }
+      .foot-cell:nth-child(2) { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<!-- ══════════════════════════════════ NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">M<span>.</span>CHOW</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#resume">Resume</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════════════════════════ HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Portfolio 2025</div>
+    <h1 class="hero-name">
+      MICHAEL<br>
+      <span class="line2">CHOW</span>
+    </h1>
+    <p class="hero-tagline">
+      Turning raw data into winning strategies — across sports arenas
+      and competitive gaming stages alike. Analyst. Strategist. Builder.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-solid">View My Work</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-watermark">MC</div>
+    <div class="hero-roles" style="padding: 36px 36px 0;">
+      <div class="role-item">
+        <div class="role-dot c"></div>
+        <span class="role-text" style="color:var(--cyan);">Data Analyst</span>
+        <span class="role-text" style="color:var(--dim);margin-left:auto;font-size:.6rem;">Python · Excel · Viz</span>
+      </div>
+      <div class="role-item">
+        <div class="role-dot p"></div>
+        <span class="role-text" style="color:var(--purple);">Esports Strategist</span>
+        <span class="role-text" style="color:var(--dim);margin-left:auto;font-size:.6rem;">Ops · Tournaments</span>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num" id="h-tools">0<span>+</span></div>
+        <div class="hero-stat-label">Tools & Languages</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num" id="h-proj">0<span>+</span></div>
+        <div class="hero-stat-label">Projects Completed</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num" id="h-yrs">0<span>+</span></div>
+        <div class="hero-stat-label">Years in Esports</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num" id="h-gpa">0.0</div>
+        <div class="hero-stat-label">Target GPA</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>SCROLL</span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ ABOUT -->
+<section id="about">
+  <div class="sec-head reveal">
+    <div class="sec-num">01</div>
+    <div class="sec-meta">
+      <div class="sec-label">// Who I Am</div>
+      <h2 class="sec-title">Two Worlds,<br>One Mind</h2>
+    </div>
+  </div>
+
+  <div class="about-layout">
+
+    <div class="about-left">
+      <!-- Stats -->
+      <div class="card reveal">
+        <div class="card-head">
+          <div class="card-head-dot" style="background:var(--cyan)"></div>
+          <span class="card-title">At a Glance</span>
+        </div>
+        <div class="stat-4">
+          <div class="s4-item">
+            <div class="s4-num" id="cnt-tools">0+</div>
+            <div class="s4-label">Tools</div>
+          </div>
+          <div class="s4-item">
+            <div class="s4-num" id="cnt-proj">0+</div>
+            <div class="s4-label">Projects</div>
+          </div>
+          <div class="s4-item">
+            <div class="s4-num" id="cnt-yrs">0+</div>
+            <div class="s4-label">Esports Yrs</div>
+          </div>
+          <div class="s4-item">
+            <div class="s4-num" id="cnt-gpa">0.0</div>
+            <div class="s4-label">GPA Target</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skills -->
+      <div class="card reveal" style="transition-delay:.08s">
+        <div class="card-head">
+          <div class="card-head-dot" style="background:var(--purple)"></div>
+          <span class="card-title">Skill Levels</span>
+        </div>
+        <div class="skill-list" id="skill-list">
+          <div class="skill-row">
+            <div class="skill-meta"><span class="skill-name">Python / Data Analysis</span><span class="skill-pct">85%</span></div>
+            <div class="skill-track"><div class="skill-fill" data-w=".85"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-meta"><span class="skill-name">Excel & Visualization</span><span class="skill-pct">90%</span></div>
+            <div class="skill-track"><div class="skill-fill" data-w=".90"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-meta"><span class="skill-name">Esports Operations</span><span class="skill-pct">88%</span></div>
+            <div class="skill-track"><div class="skill-fill p" data-w=".88"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-meta"><span class="skill-name">Tournament Design</span><span class="skill-pct">80%</span></div>
+            <div class="skill-track"><div class="skill-fill p" data-w=".80"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-meta"><span class="skill-name">Strategic Communication</span><span class="skill-pct">82%</span></div>
+            <div class="skill-track"><div class="skill-fill" data-w=".82"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tags -->
+      <div class="card reveal" style="transition-delay:.16s">
+        <div class="card-head">
+          <div class="card-head-dot" style="background:var(--lime)"></div>
+          <span class="card-title">Technologies & Disciplines</span>
+        </div>
+        <div class="tag-cloud">
+          <span class="t-tag hi">Python</span>
+          <span class="t-tag hi">Pandas</span>
+          <span class="t-tag hi">Excel</span>
+          <span class="t-tag hi">Data Viz</span>
+          <span class="t-tag hi">Matplotlib</span>
+          <span class="t-tag pi">Tournament Design</span>
+          <span class="t-tag pi">Esports Ops</span>
+          <span class="t-tag pi">Broadcast</span>
+          <span class="t-tag">Strategic Thinking</span>
+          <span class="t-tag">Systems Design</span>
+          <span class="t-tag">SQL</span>
+          <span class="t-tag">Stakeholder Mgmt</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="card reveal" style="transition-delay:.12s; align-self: start;">
+      <div class="card-head">
+        <div class="card-head-dot" style="background:var(--cyan)"></div>
+        <span class="card-title">My Story</span>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-yr hi">2020</div>
+          <div>
+            <div class="tl-t">Fell in Love with Data</div>
+            <div class="tl-d">Discovered that behind every great play and every winning team is a mountain of numbers waiting to be understood.</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-yr">2021</div>
+          <div>
+            <div class="tl-t">Entered Esports Operations</div>
+            <div class="tl-d">Began running competitive gaming events. Quickly learned that the chaos of a tournament is just an optimization problem in disguise.</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-yr hi">2022</div>
+          <div>
+            <div class="tl-t">Data Meets Competition</div>
+            <div class="tl-d">Started applying analytical frameworks to sports and esports performance — building dashboards, designing workflows, measuring outcomes.</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-yr">2023</div>
+          <div>
+            <div class="tl-t">College & Formal Training</div>
+            <div class="tl-d">Enrolled in a data-focused academic program, deepening Python, statistics, and visualization skills alongside continued esports involvement.</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-yr hi">Now</div>
+          <div>
+            <div class="tl-t">Analyst + Strategist</div>
+            <div class="tl-d">Pursuing opportunities where data, competition, and creative systems design intersect. Making better decisions through better information.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ RESUME -->
+<section id="resume">
+  <div class="resume-inner">
+    <div class="sec-head reveal">
+      <div class="sec-num">02</div>
+      <div class="sec-meta">
+        <div class="sec-label">// Download & Preview</div>
+        <h2 class="sec-title">Dual-Track<br>Career</h2>
+      </div>
+    </div>
+
+    <div class="resume-grid reveal" style="transition-delay:.1s">
+      <div class="r-card">
+        <div class="r-card-head">
+          <span class="r-card-title" style="color:var(--cyan)">Data Analytics</span>
+          <span class="r-badge c">Analytics Track</span>
+        </div>
+        <div class="r-preview-wrap">
+          <div class="mock-resume">
+            <div class="mr-accent c"></div>
+            <div class="mr-name">MICHAEL CHOW</div>
+            <div class="mr-sub">Data Analyst · Sports Analytics · Python · Excel · Visualization</div>
+            <div class="mr-sub">mcsoccer385@gmail.com &nbsp;|&nbsp; LinkedIn &nbsp;|&nbsp; GitHub</div>
+            <div class="mr-hr"></div>
+            <div class="mr-hd">Education</div>
+            <div class="mr-line m"></div>
+            <div class="mr-line s"></div>
+            <div class="mr-hr"></div>
+            <div class="mr-hd">Experience</div>
+            <div class="mr-line m hi-c"></div>
+            <div class="mr-line s"></div>
+            <div class="mr-line f"></div>
+            <div class="mr-line m hi-c"></div>
+            <div class="mr-line s"></div>
+            <div class="mr-line f"></div>
+            <div class="mr-hr"></div>
+            <div class="mr-hd">Projects</div>
+            <div class="mr-line m"></div>
+            <div class="mr-line s"></div>
+            <div class="mr-line m"></div>
+            <div class="mr-line s"></div>
+            <div class="mr-hr"></div>
+            <div class="mr-hd">Technical Skills</div>
+            <div class="mr-line m hi-c"></div>
+            <div class="mr-line s"></div>
+          </div>
+        </div>
+        <div class="r-actions">
+          <a href="#" class="btn btn-solid" style="font-size:.66rem;padding:10px 18px;" download>↓ Download PDF</a>
+          <a href="#" class="btn btn-outline" style="font-size:.66rem;padding:10px 18px;">Full Preview</a>
+        </div>
+      </div>
+
+      <div class="r-card">
+        <div class="r-card-head">
+          <span class="r-card-title" style="color:var(--purple)">Esports Operations</span>
+          <span class="r-badge p">Esports Track</span>
+        </div>
+        <div class="r-preview-wrap">
+          <div class="mock-resume">
+            <div class="mr-accent p"></div>
+            <div class="mr-name">MICHAEL CHOW</div>
+            <div class="mr-sub">Esports Strategist · Tournament Operations · Team Management</div>
+            <div class="mr-sub">mcsoccer385@gmail.com &nbsp;|&nbsp; LinkedIn &nbsp;|&nbsp; Twitch</div>
+            <div class="mr-hr"></div>
+            <div class="mr-hd">Education</div>
+            <div class="mr-line m"></div>
+            <div class="mr-line s"></div>
+            <div class="mr-hr"></div>
+            <div class="mr-hd">Esports Experience</div>
+            <div class="mr-line m hi-p"></div>
+            <div class="mr-line s"></div>
+            <div class="mr-line f"></div>
+            <div class="mr-line m hi-p"></div>
+            <div class="mr-line s"></div>
+            <div class="mr-line f"></div>
+            <div class="mr-hr"></div>
+            <div class="mr-hd">Tournament Design</div>
+            <div class="mr-line m"></div>
+            <div class="mr-line s"></div>
+            <div class="mr-line m"></div>
+            <div class="mr-hr"></div>
+            <div class="mr-hd">Tools & Platforms</div>
+            <div class="mr-line m hi-p"></div>
+            <div class="mr-line s"></div>
+          </div>
+        </div>
+        <div class="r-actions">
+          <a href="#" class="btn" style="background:var(--purple);color:#fff;border-color:var(--purple);font-size:.66rem;padding:10px 18px;transition:background .15s;" onmouseenter="this.style.background='transparent';this.style.color='var(--purple)';" onmouseleave="this.style.background='var(--purple)';this.style.color='#fff';" download>↓ Download PDF</a>
+          <a href="#" class="btn btn-outline" style="font-size:.66rem;padding:10px 18px;">Full Preview</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ PROJECTS -->
+<section id="projects">
+  <div class="sec-head reveal">
+    <div class="sec-num">03</div>
+    <div class="sec-meta">
+      <div class="sec-label">// Selected Work</div>
+      <h2 class="sec-title">Best<br>Projects</h2>
+    </div>
+  </div>
+
+  <div class="proj-grid reveal" style="transition-delay:.1s">
+    <div class="proj-card" onclick="openModal('modal-1')">
+      <div class="proj-canvas-wrap">
+        <canvas id="proj-canvas-1"></canvas>
+        <div class="proj-hover-label">
+          <div class="phl-inner">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            View Project
+          </div>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="p-tag c">Python</span>
+          <span class="p-tag c">Pandas</span>
+          <span class="p-tag l">Sports Analytics</span>
+        </div>
+        <h3 class="proj-title">Player Performance Analytics Dashboard</h3>
+        <p class="proj-desc">A data pipeline and interactive dashboard built to analyze individual player metrics across a full collegiate season, surfacing patterns invisible to the naked eye.</p>
+      </div>
+      <div class="proj-arrow">Open →</div>
+    </div>
+
+    <div class="proj-card" onclick="openModal('modal-2')">
+      <div class="proj-canvas-wrap">
+        <canvas id="proj-canvas-2"></canvas>
+        <div class="proj-hover-label">
+          <div class="phl-inner" style="border-color:var(--purple);color:var(--purple)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            View Project
+          </div>
+        </div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">
+          <span class="p-tag p">Esports Ops</span>
+          <span class="p-tag p">System Design</span>
+          <span class="p-tag l">Strategy</span>
+        </div>
+        <h3 class="proj-title">Collegiate Esports Tournament System</h3>
+        <p class="proj-desc">Designed and executed a full tournament operations framework for a multi-game collegiate esports event — from bracket logic to broadcast workflow.</p>
+      </div>
+      <div class="proj-arrow">Open →</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ MODALS -->
+<div class="modal-overlay" id="modal-1">
+  <div class="modal-inner">
+    <div class="modal-top-bar">
+      <button class="modal-back" onclick="closeModal('modal-1')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Back to Projects
+      </button>
+    </div>
+    <div class="modal-canvas-wrap">
+      <canvas id="modal-canvas-1"></canvas>
+    </div>
+    <div class="modal-kicker">// Project 01 — Data Analytics</div>
+    <h2 class="modal-h1">Player Performance<br>Analytics Dashboard</h2>
+    <div class="modal-tags">
+      <span class="p-tag c">Python</span>
+      <span class="p-tag c">Pandas</span>
+      <span class="p-tag c">Matplotlib</span>
+      <span class="p-tag l">Sports Analytics</span>
+      <span class="p-tag l">Data Visualization</span>
+    </div>
+    <div class="modal-sections">
+      <div class="m-sec">
+        <div class="m-sec-left">
+          <div class="m-sec-num">01</div>
+          <div class="m-sec-label">Goal</div>
+        </div>
+        <div class="m-sec-right">
+          <div class="m-sec-title">What Was the Objective?</div>
+          <p class="m-sec-body">The goal was to move a collegiate sports program beyond gut-feeling decisions and into data-driven player evaluation. I wanted to build a system that could ingest raw game statistics, clean and normalize them, and surface actionable insights that coaches could actually use — identifying which players performed above expectation, which metrics correlated with winning, and where substitution patterns were costing points.</p>
+        </div>
+      </div>
+      <div class="m-sec">
+        <div class="m-sec-left">
+          <div class="m-sec-num">02</div>
+          <div class="m-sec-label">Contribution</div>
+        </div>
+        <div class="m-sec-right">
+          <div class="m-sec-title">What Did I Build?</div>
+          <p class="m-sec-body">I designed and built the entire data pipeline end-to-end using Python and Pandas. This included writing scripts to scrape and ingest game data, clean inconsistent formatting, and calculate composite performance scores. I then built an interactive Excel dashboard layered with conditional formatting and dynamic charts that coaches could navigate without any technical knowledge. I also wrote a full analysis report interpreting the findings and recommending strategic adjustments based on player efficiency ratings.</p>
+        </div>
+      </div>
+      <div class="m-sec">
+        <div class="m-sec-left">
+          <div class="m-sec-num">03</div>
+          <div class="m-sec-label">Skills Gained</div>
+        </div>
+        <div class="m-sec-right">
+          <div class="m-sec-title">What Did I Learn?</div>
+          <div class="skill-chips">
+            <span class="chip c">Python / Pandas</span>
+            <span class="chip c">Data Cleaning</span>
+            <span class="chip c">Statistical Analysis</span>
+            <span class="chip c">Excel Dashboards</span>
+            <span class="chip c">Matplotlib</span>
+            <span class="chip">Sports Metrics</span>
+            <span class="chip">Data Storytelling</span>
+            <span class="chip">Stakeholder Reporting</span>
+          </div>
+        </div>
+      </div>
+      <div class="m-sec">
+        <div class="m-sec-left">
+          <div class="m-sec-num">04</div>
+          <div class="m-sec-label">Visuals</div>
+        </div>
+        <div class="m-sec-right">
+          <div class="m-sec-title">Project Artifacts</div>
+          <div class="sub-img-grid">
+            <div><canvas id="modal-sub-1a"></canvas></div>
+            <div><canvas id="modal-sub-1b"></canvas></div>
+          </div>
+          <p class="m-sec-body" style="margin-top:14px;font-size:.8rem;font-style:italic;">Replace these placeholders with actual screenshots of your dashboard, charts, or Python output. You can embed a PDF using &lt;iframe&gt; or link to GitHub.</p>
+          <div class="m-links">
+            <a href="#" class="btn btn-solid" style="font-size:.66rem;padding:10px 18px;">View on GitHub</a>
+            <a href="#" class="btn btn-outline" style="font-size:.66rem;padding:10px 18px;">Download Report</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-2">
+  <div class="modal-inner">
+    <div class="modal-top-bar">
+      <button class="modal-back" onclick="closeModal('modal-2')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Back to Projects
+      </button>
+    </div>
+    <div class="modal-canvas-wrap">
+      <canvas id="modal-canvas-2"></canvas>
+    </div>
+    <div class="modal-kicker" style="color:var(--purple)">// Project 02 — Esports Operations</div>
+    <h2 class="modal-h1">Collegiate Esports<br>Tournament System</h2>
+    <div class="modal-tags">
+      <span class="p-tag p">Tournament Design</span>
+      <span class="p-tag p">Operations</span>
+      <span class="p-tag p">Broadcast</span>
+      <span class="p-tag l">Systems Design</span>
+    </div>
+    <div class="modal-sections">
+      <div class="m-sec">
+        <div class="m-sec-left">
+          <div class="m-sec-num">01</div>
+          <div class="m-sec-label" style="color:var(--purple)">Goal</div>
+        </div>
+        <div class="m-sec-right">
+          <div class="m-sec-title">What Was the Objective?</div>
+          <p class="m-sec-body">Design and execute a scalable, fair, and engaging multi-game tournament system for a collegiate esports organization. The challenge was not just running a bracket — it was building a full operational framework from registration and seeding through bracket logic, scheduling, broadcast coordination, and post-event reporting. The system needed to handle multiple games simultaneously without scheduling conflicts while keeping participants and spectators informed in real time.</p>
+        </div>
+      </div>
+      <div class="m-sec">
+        <div class="m-sec-left">
+          <div class="m-sec-num">02</div>
+          <div class="m-sec-label" style="color:var(--purple)">Contribution</div>
+        </div>
+        <div class="m-sec-right">
+          <div class="m-sec-title">What Did I Build?</div>
+          <p class="m-sec-body">I architected the complete tournament operations system — bracket format (double elimination with skill-based seeding), an Excel scheduling engine that automatically resolved time conflicts across game titles, and the participant communication workflow. I also designed the broadcast runsheet and coordinated with casters, observers, and tech staff. Post-tournament, I compiled statistical recaps including match data, viewership metrics, and participation trends using Python to generate a summary report for organizational leadership.</p>
+        </div>
+      </div>
+      <div class="m-sec">
+        <div class="m-sec-left">
+          <div class="m-sec-num">03</div>
+          <div class="m-sec-label" style="color:var(--purple)">Skills Gained</div>
+        </div>
+        <div class="m-sec-right">
+          <div class="m-sec-title">What Did I Learn?</div>
+          <div class="skill-chips">
+            <span class="chip p">Tournament Design</span>
+            <span class="chip p">Scheduling Systems</span>
+            <span class="chip p">Broadcast Operations</span>
+            <span class="chip p">Team Coordination</span>
+            <span class="chip p">Excel Automation</span>
+            <span class="chip">Event Post-Analysis</span>
+            <span class="chip">Stakeholder Management</span>
+          </div>
+        </div>
+      </div>
+      <div class="m-sec">
+        <div class="m-sec-left">
+          <div class="m-sec-num">04</div>
+          <div class="m-sec-label" style="color:var(--purple)">Visuals</div>
+        </div>
+        <div class="m-sec-right">
+          <div class="m-sec-title">Project Artifacts</div>
+          <div class="sub-img-grid">
+            <div><canvas id="modal-sub-2a"></canvas></div>
+            <div><canvas id="modal-sub-2b"></canvas></div>
+          </div>
+          <p class="m-sec-body" style="margin-top:14px;font-size:.8rem;font-style:italic;">Replace with bracket screenshots, scheduling spreadsheets, broadcast layouts, or event photos. Embed a PDF recap report via &lt;iframe&gt; or link to Google Drive.</p>
+          <div class="m-links">
+            <a href="#" class="btn" style="background:var(--purple);color:#fff;border-color:var(--purple);font-size:.66rem;padding:10px 18px;">View Bracket System</a>
+            <a href="#" class="btn btn-outline" style="font-size:.66rem;padding:10px 18px;">Event Report PDF</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="sec-head reveal">
+      <div class="sec-num">04</div>
+      <div class="sec-meta">
+        <div class="sec-label">// Get In Touch</div>
+        <h2 class="sec-title">Let's Build<br>Something</h2>
+      </div>
+    </div>
+
+    <div class="contact-layout">
+      <div class="contact-left reveal">
+        <p class="contact-intro">
+          Whether you're looking for a data analyst who thinks strategically, an esports operator who speaks in numbers, or just someone obsessed with turning chaos into clarity — I'd love to connect.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:mcsoccer385@gmail.com" class="cl-item">
+            <div class="cl-left">
+              <div class="cl-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              mcsoccer385@gmail.com
+            </div>
+            <span class="cl-arrow">→</span>
+          </a>
+          <a href="https://linkedin.com" target="_blank" class="cl-item">
+            <div class="cl-left">
+              <div class="cl-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              </div>
+              LinkedIn
+            </div>
+            <span class="cl-arrow">→</span>
+          </a>
+          <a href="https://github.com" target="_blank" class="cl-item">
+            <div class="cl-left">
+              <div class="cl-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+              </div>
+              GitHub
+            </div>
+            <span class="cl-arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-form reveal" style="transition-delay:.1s">
+        <div class="form-row">
+          <div class="f-field">
+            <label class="f-label">Name</label>
+            <input type="text" placeholder="Your name" />
+          </div>
+          <div class="f-field">
+            <label class="f-label">Email</label>
+            <input type="email" placeholder="your@email.com" />
+          </div>
+        </div>
+        <div class="f-field">
+          <label class="f-label">Subject</label>
+          <input type="text" placeholder="What's this about?" />
+        </div>
+        <div class="f-field">
+          <label class="f-label">Message</label>
+          <textarea rows="6" placeholder="Tell me about the opportunity, the project, or just say hi..."></textarea>
+        </div>
+        <div class="form-submit">
+          <button class="btn btn-solid" onclick="handleSubmit(event)">Send Message →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-cell">© 2025 Michael Chow</div>
+  <div class="foot-cell">Data × Esports × Strategy</div>
+  <div class="foot-cell">Built with intention.</div>
+</footer>
+
+<script>
+/* ── BG: static dot grid ─────────────────────── */
+const bgC = document.getElementById('bg-canvas');
+const bgX = bgC.getContext('2d');
+let BW, BH, bdots = [];
+
+function resizeBg() {
+  BW = bgC.width  = window.innerWidth;
+  BH = bgC.height = window.innerHeight;
+}
+
+function initBdots() {
+  bdots = [];
+  for (let i = 0; i < 60; i++) {
+    bdots.push({ x: Math.random()*BW, y: Math.random()*BH,
+      vx: (Math.random()-.5)*.25, vy: (Math.random()-.5)*.25, r: Math.random()+.5 });
+  }
+}
+
+function drawBg() {
+  bgX.clearRect(0,0,BW,BH);
+  // Grid lines
+  bgX.strokeStyle = 'rgba(255,255,255,0.03)';
+  bgX.lineWidth = 1;
+  for (let x = 0; x < BW; x += 90) {
+    bgX.beginPath(); bgX.moveTo(x,0); bgX.lineTo(x,BH); bgX.stroke();
+  }
+  for (let y = 0; y < BH; y += 90) {
+    bgX.beginPath(); bgX.moveTo(0,y); bgX.lineTo(BW,y); bgX.stroke();
+  }
+  // Dots
+  bdots.forEach(d => {
+    d.x += d.vx; d.y += d.vy;
+    if (d.x<0||d.x>BW) d.vx *= -1;
+    if (d.y<0||d.y>BH) d.vy *= -1;
+    bgX.beginPath();
+    bgX.arc(d.x, d.y, d.r, 0, Math.PI*2);
+    bgX.fillStyle = 'rgba(0,212,232,0.45)';
+    bgX.fill();
+  });
+  // Connections
+  for (let i = 0; i < bdots.length; i++) {
+    for (let j = i+1; j < bdots.length; j++) {
+      const dx = bdots[i].x - bdots[j].x, dy = bdots[i].y - bdots[j].y;
+      const dist = Math.sqrt(dx*dx+dy*dy);
+      if (dist < 100) {
+        bgX.beginPath();
+        bgX.moveTo(bdots[i].x, bdots[i].y);
+        bgX.lineTo(bdots[j].x, bdots[j].y);
+        bgX.strokeStyle = `rgba(0,212,232,${.08*(1-dist/100)})`;
+        bgX.lineWidth = .6;
+        bgX.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(drawBg);
+}
+
+resizeBg(); initBdots(); drawBg();
+window.addEventListener('resize', () => { resizeBg(); initBdots(); });
+
+/* ── Canvas thumbnails ─────────────────────── */
+function drawDataCanvas(el, W, H, accent) {
+  const ctx = el.getContext('2d');
+  el.width = W || el.offsetWidth || 600;
+  el.height = H || (el.offsetWidth * 9/16) || 340;
+  const w = el.width, h = el.height;
+
+  ctx.fillStyle = '#0a0a0b';
+  ctx.fillRect(0,0,w,h);
+
+  // Grid lines
+  ctx.strokeStyle = 'rgba(255,255,255,.04)';
+  ctx.lineWidth = 1;
+  for (let x=0; x<w; x+=60) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke(); }
+  for (let y=0; y<h; y+=40) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
+
+  // Bar chart
+  const bars = [52,78,41,90,68,83,55,95,61,75,44,87];
+  const bw = (w*.7) / (bars.length*1.7);
+  const gap = bw*.7;
+  const sx = w*.12;
+  bars.forEach((v,i) => {
+    const bh = (v/100)*(h*.62);
+    const x = sx + i*(bw+gap);
+    const y = h*.82 - bh;
+    ctx.fillStyle = accent;
+    ctx.globalAlpha = .15 + (v/100)*.55;
+    ctx.fillRect(x, y, bw, bh);
+    ctx.globalAlpha = 1;
+    // Top cap
+    ctx.fillStyle = accent;
+    ctx.fillRect(x, y, bw, 2);
+  });
+
+  // Line overlay
+  ctx.beginPath();
+  bars.forEach((v,i) => {
+    const x = sx + i*(bw+gap) + bw/2;
+    const y = h*.82 - (v/100)*(h*.62);
+    i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+  });
+  ctx.strokeStyle = '#ffffff';
+  ctx.globalAlpha = .2;
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+
+  // Dots on line
+  bars.forEach((v,i) => {
+    const x = sx + i*(bw+gap) + bw/2;
+    const y = h*.82 - (v/100)*(h*.62);
+    ctx.beginPath(); ctx.arc(x,y,2.5,0,Math.PI*2);
+    ctx.fillStyle = '#ffffff'; ctx.globalAlpha = .5; ctx.fill(); ctx.globalAlpha = 1;
+  });
+
+  // Label text
+  ctx.font = `700 ${Math.floor(h*.06)}px 'Bebas Neue', sans-serif`;
+  ctx.fillStyle = accent; ctx.globalAlpha = .12;
+  ctx.fillText('ANALYTICS', w*.5, h*.25);
+  ctx.globalAlpha = 1;
+
+  // Corner brackets
+  const b = 16;
+  ctx.strokeStyle = accent; ctx.lineWidth = 2; ctx.globalAlpha = .5;
+  ctx.beginPath(); ctx.moveTo(8,8+b); ctx.lineTo(8,8); ctx.lineTo(8+b,8); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(w-8-b,h-8); ctx.lineTo(w-8,h-8); ctx.lineTo(w-8,h-8-b); ctx.stroke();
+  ctx.globalAlpha = 1;
+}
+
+function drawEsportCanvas(el, W, H, accent) {
+  const ctx = el.getContext('2d');
+  el.width = W || el.offsetWidth || 600;
+  el.height = H || (el.offsetWidth * 9/16) || 340;
+  const w = el.width, h = el.height;
+
+  ctx.fillStyle = '#0a0a0b';
+  ctx.fillRect(0,0,w,h);
+
+  // Grid
+  ctx.strokeStyle = 'rgba(255,255,255,.04)';
+  ctx.lineWidth = 1;
+  for (let x=0; x<w; x+=60) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke(); }
+  for (let y=0; y<h; y+=40) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
+
+  // Bracket tree (right aligned)
+  const drawBracket = (x, y, span, depth, maxDepth) => {
+    if (depth < 0) return;
+    const alpha = .15 + (depth/maxDepth)*.45;
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 1.5;
+    ctx.globalAlpha = alpha;
+    const mid = y + span/2;
+    ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x,y+span); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x,mid); ctx.lineTo(x-55,mid); ctx.stroke();
+    // Node
+    ctx.beginPath(); ctx.arc(x, mid, 4, 0, Math.PI*2);
+    ctx.fillStyle = depth === maxDepth ? accent : '#1c1c1f';
+    ctx.fill();
+    ctx.strokeStyle = accent; ctx.stroke();
+    ctx.globalAlpha = 1;
+    if (depth > 0) {
+      drawBracket(x-55, y, span/2, depth-1, maxDepth);
+      drawBracket(x-55, y+span/2, span/2, depth-1, maxDepth);
+    }
+  };
+
+  drawBracket(w*.88, h*.08, h*.84, 3, 3);
+
+  // Label
+  ctx.font = `700 ${Math.floor(h*.06)}px 'Bebas Neue', sans-serif`;
+  ctx.fillStyle = accent; ctx.globalAlpha = .12;
+  ctx.fillText('TOURNAMENT', w*.08, h*.3);
+  ctx.globalAlpha = 1;
+
+  // Corner brackets
+  const b = 16;
+  ctx.strokeStyle = accent; ctx.lineWidth = 2; ctx.globalAlpha = .5;
+  ctx.beginPath(); ctx.moveTo(8,8+b); ctx.lineTo(8,8); ctx.lineTo(8+b,8); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(w-8-b,h-8); ctx.lineTo(w-8,h-8); ctx.lineTo(w-8,h-8-b); ctx.stroke();
+  ctx.globalAlpha = 1;
+}
+
+function drawSubCanvas(id, type, variant) {
+  const c = document.getElementById(id);
+  if (!c) return;
+  c.width  = c.offsetWidth || 360;
+  c.height = 150;
+  const ctx = c.getContext('2d');
+  const w = c.width, h = c.height;
+  const accent = type === 'data' ? '#00d4e8' : '#a855f7';
+
+  ctx.fillStyle = '#0f0f11'; ctx.fillRect(0,0,w,h);
+
+  // Grid
+  ctx.strokeStyle = 'rgba(255,255,255,.03)'; ctx.lineWidth = 1;
+  for (let x=0;x<w;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
+  for (let y=0;y<h;y+=30){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+
+  if (variant === 'a') {
+    // Heatmap
+    const rows=4, cols=7;
+    const cw=(w-24)/(cols), ch=(h-24)/(rows);
+    for(let r=0;r<rows;r++) for(let c2=0;c2<cols;c2++) {
+      const v = Math.random();
+      ctx.fillStyle = accent;
+      ctx.globalAlpha = v*.65;
+      ctx.fillRect(12+c2*cw+1,12+r*ch+1,cw-2,ch-2);
+      ctx.globalAlpha = 1;
+    }
+  } else {
+    // Radar
+    const pts=6, cx=w/2, cy=h/2, rad=Math.min(w,h)*.34;
+    const vals=[.75,.88,.5,.82,.65,.9];
+    // Grid rings
+    [.33,.66,1].forEach(s=>{
+      ctx.beginPath();
+      for(let i=0;i<pts;i++){
+        const a=(i/pts)*Math.PI*2-Math.PI/2;
+        const x=cx+Math.cos(a)*rad*s, y=cy+Math.sin(a)*rad*s;
+        i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+      }
+      ctx.closePath();
+      ctx.strokeStyle='rgba(255,255,255,.06)';ctx.lineWidth=1;ctx.stroke();
+    });
+    // Axes
+    for(let i=0;i<pts;i++){
+      const a=(i/pts)*Math.PI*2-Math.PI/2;
+      ctx.beginPath();ctx.moveTo(cx,cy);
+      ctx.lineTo(cx+Math.cos(a)*rad,cy+Math.sin(a)*rad);
+      ctx.strokeStyle='rgba(255,255,255,.06)';ctx.stroke();
+    }
+    // Shape
+    ctx.beginPath();
+    vals.forEach((v,i)=>{
+      const a=(i/pts)*Math.PI*2-Math.PI/2;
+      const x=cx+Math.cos(a)*rad*v, y=cy+Math.sin(a)*rad*v;
+      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    });
+    ctx.closePath();
+    ctx.fillStyle=accent; ctx.globalAlpha=.12; ctx.fill();
+    ctx.strokeStyle=accent; ctx.lineWidth=1.5; ctx.globalAlpha=.8; ctx.stroke();
+    ctx.globalAlpha=1;
+  }
+
+  ctx.strokeStyle=accent; ctx.lineWidth=1; ctx.globalAlpha=.2;
+  ctx.strokeRect(0,0,w,h); ctx.globalAlpha=1;
+}
+
+function initCanvases() {
+  const p1 = document.getElementById('proj-canvas-1');
+  if(p1) drawDataCanvas(p1, p1.offsetWidth, p1.offsetWidth*9/16, '#00d4e8');
+  const p2 = document.getElementById('proj-canvas-2');
+  if(p2) drawEsportCanvas(p2, p2.offsetWidth, p2.offsetWidth*9/16, '#a855f7');
+  const m1 = document.getElementById('modal-canvas-1');
+  if(m1) drawDataCanvas(m1, m1.offsetWidth, 320, '#00d4e8');
+  const m2 = document.getElementById('modal-canvas-2');
+  if(m2) drawEsportCanvas(m2, m2.offsetWidth, 320, '#a855f7');
+  drawSubCanvas('modal-sub-1a','data','a');
+  drawSubCanvas('modal-sub-1b','data','b');
+  drawSubCanvas('modal-sub-2a','esport','a');
+  drawSubCanvas('modal-sub-2b','esport','b');
+}
+
+window.addEventListener('load', () => setTimeout(initCanvases, 80));
+
+/* ── Modals ────────────────────────────────── */
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow='hidden';
+  setTimeout(() => {
+    if(id==='modal-1') {
+      const m1=document.getElementById('modal-canvas-1');
+      if(m1) drawDataCanvas(m1, m1.offsetWidth, 320, '#00d4e8');
+      drawSubCanvas('modal-sub-1a','data','a');
+      drawSubCanvas('modal-sub-1b','data','b');
+    } else {
+      const m2=document.getElementById('modal-canvas-2');
+      if(m2) drawEsportCanvas(m2, m2.offsetWidth, 320, '#a855f7');
+      drawSubCanvas('modal-sub-2a','esport','a');
+      drawSubCanvas('modal-sub-2b','esport','b');
+    }
+  }, 60);
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow='';
+}
+
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if(e.target===m) closeModal(m.id); });
+});
+
+/* ── Intersection / Reveal ─────────────────── */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+/* ── Skill bars ────────────────────────────── */
+const skillObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      document.querySelectorAll('.skill-fill').forEach(f => {
+        f.style.transform = `scaleX(${f.dataset.w || 1})`;
+      });
+      skillObs.disconnect();
+    }
+  });
+}, { threshold: .3 });
+const sl = document.getElementById('skill-list');
+if(sl) skillObs.observe(sl);
+
+/* ── Counters ──────────────────────────────── */
+const ctrDefs = [
+  {id:'h-tools',   target:8,   suffix:'<span>+</span>', decimal:false},
+  {id:'h-proj',    target:12,  suffix:'<span>+</span>', decimal:false},
+  {id:'h-yrs',     target:3,   suffix:'<span>+</span>', decimal:false},
+  {id:'h-gpa',     target:3.7, suffix:'',               decimal:true},
+  {id:'cnt-tools', target:8,   suffix:'+',              decimal:false},
+  {id:'cnt-proj',  target:12,  suffix:'+',              decimal:false},
+  {id:'cnt-yrs',   target:3,   suffix:'+',              decimal:false},
+  {id:'cnt-gpa',   target:3.7, suffix:'',               decimal:true},
+];
+
+const ctrObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      ctrDefs.forEach(({id, target, suffix, decimal}) => {
+        const el = document.getElementById(id); if(!el) return;
+        let start = 0; const dur = 1200;
+        const step = ts => {
+          if(!start) start = ts;
+          const p = Math.min((ts-start)/dur, 1);
+          const ease = 1 - Math.pow(1-p, 3);
+          const v = decimal ? (target*ease).toFixed(1) : Math.floor(target*ease);
+          el.innerHTML = v + suffix;
+          if(p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+      ctrObs.disconnect();
+    }
+  });
+}, { threshold: .2 });
+
+const firstStat = document.querySelector('.hero-stats');
+if(firstStat) ctrObs.observe(firstStat);
+
+/* ── Contact form ──────────────────────────── */
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target;
+  btn.textContent = 'Sent ✓';
+  btn.style.background='var(--lime)'; btn.style.borderColor='var(--lime)';
+  setTimeout(()=>{ btn.textContent='Send Message →'; btn.style.background=''; btn.style.borderColor=''; }, 3000);
+}
+
+/* ── Nav active on scroll ──────────────────── */
+const secIds = ['hero','about','resume','projects','contact'];
+window.addEventListener('scroll', () => {
+  let cur = 'hero';
+  secIds.forEach(id => {
+    const el = document.getElementById(id);
+    if(el && window.scrollY >= el.offsetTop - 80) cur = id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href')==='#'+cur);
+  });
+}, { passive: true });
+</script>
+</body>
+</html>
